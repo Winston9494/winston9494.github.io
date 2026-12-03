@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="郑子威的个人简历（内部版）— 服务运营主管，现任安克创新 eufyMake，此前任职传音控股、比亚迪。社群服务运营、VOC 用户声音、知识库体系与内部工具开发。" />
+    <link rel="icon" href="data:," />
+    <title>郑子威 · 个人简历（内部版）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --panel: #f4f4f4;
+        --ink: #0a0a0a;
+        --ink-soft: #2b2b2b;
+        --muted: #6f6f6f;
+        --line: #e2e2e2;
+        --line-strong: #0a0a0a;
+        --grid: rgba(10, 10, 10, 0.055);
+        --accent: #d71921;
+        --accent-wash: rgba(215, 25, 33, 0.06);
+        --nav-bg: rgba(255, 255, 255, 0.9);
+        --dot: "DotGothic16", "Noto Sans SC", sans-serif;
+        --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --panel: #0c0c0c;
+          --ink: #f2f2f2;
+          --ink-soft: #d6d6d6;
+          --muted: #8b8b8b;
+          --line: #262626;
+          --line-strong: #f2f2f2;
+          --grid: rgba(255, 255, 255, 0.06);
+          --accent: #ff2e35;
+          --accent-wash: rgba(255, 46, 53, 0.08);
+          --nav-bg: rgba(0, 0, 0, 0.9);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: var(--sans); font-size: 16px; line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html, body { overflow-x: clip; }
+      a, button { touch-action: manipulation; }
+      ::selection { background: var(--accent); color: #fff; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; }
+      .dot { font-family: var(--dot); }
+      .mono { font-family: var(--mono); }
+
+      /* ---------- progress ---------- */
+      .progress {
+        position: fixed; top: 0; left: 0; height: 2px; width: 100%;
+        background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 60;
+      }
+
+      /* ---------- nav ---------- */
+      header.nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+        background: var(--nav-bg);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line-strong);
+      }
+      .nav-inner {
+        max-width: 1080px; margin: 0 auto; padding: 0 20px;
+        display: flex; align-items: center; gap: 4px; min-height: 54px;
+      }
+      .nav-name {
+        font-family: var(--dot); font-size: 17px; text-decoration: none;
+        letter-spacing: .06em; margin-right: auto; padding: 8px 4px; white-space: nowrap;
+      }
+      .nav-name .rd { color: var(--accent); }
+      .nav-meta {
+        font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: var(--muted);
+        margin-right: 14px; white-space: nowrap;
+      }
+      @media (max-width: 760px) { .nav-meta { display: none; } }
+      nav.links { display: flex; }
+      nav.links a {
+        text-decoration: none; font-size: 13.5px; color: var(--muted);
+        padding: 10px 11px; min-height: 40px; display: inline-flex; align-items: center;
+        border-left: 1px solid var(--line); transition: color .15s, background .15s;
+      }
+      nav.links a:hover { color: var(--ink); background: var(--panel); }
+      nav.links a.active { color: var(--accent); font-weight: 700; }
+      .nav-cta {
+        margin-left: 12px; text-decoration: none; font-size: 13.5px; font-weight: 700;
+        color: #fff; background: var(--accent); padding: 9px 16px;
+        min-height: 40px; display: inline-flex; align-items: center; white-space: nowrap;
+        transition: opacity .15s;
+      }
+      .nav-cta:hover { opacity: .88; }
+      @media (max-width: 640px) {
+        nav.links a { padding: 10px 7px; font-size: 13px; }
+        .nav-cta { display: none; }
+      }
+
+      main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      section { padding: 76px 0 8px; scroll-margin-top: 74px; position: relative; }
+
+      /* ---------- crosshair ---------- */
+      .cross { position: absolute; width: 15px; height: 15px; pointer-events: none; }
+      .cross::before, .cross::after { content: ""; position: absolute; background: var(--muted); }
+      .cross::before { left: 7px; top: 0; width: 1px; height: 15px; }
+      .cross::after { left: 0; top: 7px; width: 15px; height: 1px; }
+      .cross.red::before, .cross.red::after { background: var(--accent); }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 132px 0 0; position: relative;
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 52px 52px;
+        background-position: center top;
+      }
+      .hero-frame { position: relative; border: 1px solid var(--line-strong); padding: 38px 36px 0; background: var(--bg); }
+      @media (max-width: 640px) { .hero-frame { padding: 26px 20px 0; } }
+      .hero-top {
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--muted);
+        border-bottom: 1px solid var(--line); padding-bottom: 14px;
+      }
+      .hero-top .r { color: var(--accent); }
+      h1.name {
+        font-weight: 900; font-size: clamp(62px, 12.5vw, 118px);
+        line-height: 1.12; margin: 26px 0 4px; letter-spacing: .03em;
+      }
+      h1.name .ch { display: inline-block; opacity: 0; animation: pixel-in .5s steps(3) forwards; }
+      h1.name .ch:nth-child(2) { animation-delay: .14s; }
+      h1.name .ch:nth-child(3) { animation-delay: .28s; }
+      @keyframes pixel-in { 0% { opacity: 0; } 40% { opacity: .35; } 70% { opacity: .7; } 100% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { h1.name .ch { opacity: 1; animation: none; } }
+      .hero-en {
+        font-family: var(--dot); font-size: clamp(21px, 4.6vw, 36px);
+        letter-spacing: .14em; margin: 0 0 8px; line-height: 1.3;
+      }
+      .hero-en .rd { color: var(--accent); }
+      .hero-title {
+        font-weight: 900; font-size: clamp(19px, 3.8vw, 26px); line-height: 1.55; margin: 14px 0 14px;
+      }
+      .hero-title em { font-style: normal; color: var(--accent); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 38px; border: 1px solid var(--line-strong); width: fit-content; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        font-size: 14.5px; font-weight: 700; padding: 13px 24px; min-height: 48px;
+        transition: background .15s, color .15s;
+      }
+      .btn-solid { background: var(--ink); color: var(--bg); }
+      .btn-solid:hover { background: var(--accent); color: #fff; }
+      .btn-ghost { background: transparent; color: var(--ink); border-left: 1px solid var(--line-strong); }
+      .btn-ghost:hover { background: var(--panel); }
+
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--line-strong); margin: 0 -36px;
+      }
+      @media (max-width: 640px) { .stats { margin: 0 -20px; } }
+      .stat { padding: 22px 20px 20px; border-left: 1px solid var(--line); position: relative; }
+      .stat:first-child { border-left: none; }
+      .stat::before {
+        content: attr(data-idx); position: absolute; top: 8px; right: 10px;
+        font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted);
+      }
+      .stat-num {
+        font-family: var(--dot); color: var(--ink);
+        font-size: clamp(30px, 5.2vw, 44px); line-height: 1.15; font-variant-numeric: tabular-nums;
+      }
+      .stat-num .unit { color: var(--accent); font-size: .52em; margin-left: 3px; }
+      .stat-label { color: var(--muted); font-size: 13px; margin-top: 5px; }
+      @media (max-width: 720px) {
+        .stats { grid-template-columns: 1fr 1fr; }
+        .stat { border-left: none; }
+        .stat:nth-child(even) { border-left: 1px solid var(--line); }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      }
+
+      /* ticker */
+      .ticker {
+        margin-top: 34px; overflow: hidden; white-space: nowrap;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 10px 0; color: var(--muted);
+        font-family: var(--mono); font-size: 12px; letter-spacing: .18em;
+        mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      }
+      .ticker-track { display: inline-block; animation: tick 38s linear infinite; }
+      .ticker:hover .ticker-track { animation-play-state: paused; }
+      .ticker-track span { margin: 0 16px; }
+      .ticker-track i { color: var(--accent); font-style: normal; }
+      @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+      /* halftone band */
+      .halftone {
+        height: 30px; margin-top: 54px; opacity: .5;
+        background-image: radial-gradient(circle, var(--muted) 1.1px, transparent 1.6px);
+        background-size: 11px 11px;
+        mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+      }
+
+      /* ---------- section heads ---------- */
+      .sec-head { margin-bottom: 32px; }
+      .sec-meta {
+        display: flex; justify-content: space-between; gap: 10px;
+        font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted);
+        border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; margin-bottom: 16px;
+      }
+      .sec-meta .r { color: var(--accent); }
+      .sec-title-row { display: flex; align-items: baseline; gap: 16px; }
+      .sec-no { font-family: var(--dot); color: var(--accent); font-size: clamp(22px, 4vw, 30px); line-height: 1; }
+      h2.sec-title { font-weight: 900; font-size: clamp(25px, 4.8vw, 34px); margin: 0; line-height: 1.3; letter-spacing: .02em; }
+      .sec-en { font-family: var(--dot); color: var(--muted); font-size: 14px; letter-spacing: .2em; margin-left: auto; }
+      @media (max-width: 560px) { .sec-en { display: none; } }
+
+      /* ---------- timeline ---------- */
+      .timeline { position: relative; padding-left: 34px; }
+      .timeline::before {
+        content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: var(--line);
+      }
+      .timeline .fill {
+        position: absolute; left: 6px; top: 8px; width: 1px; height: 0;
+        background: var(--accent); max-height: calc(100% - 16px);
+      }
+      .job { position: relative; padding: 0 0 46px; }
+      .job:last-child { padding-bottom: 6px; }
+      .job::before {
+        content: ""; position: absolute; left: -33px; top: 8px;
+        width: 11px; height: 11px; background: var(--bg); border: 2px solid var(--accent);
+      }
+      .job-period {
+        font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em;
+        color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums;
+      }
+      .job-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 5px 0 2px; }
+      .job-company { font-weight: 900; font-size: clamp(20px, 3.6vw, 25px); letter-spacing: .01em; }
+      .job-role {
+        font-size: 13.5px; font-weight: 700; color: var(--accent);
+        border: 1px solid var(--accent); padding: 1px 9px; background: var(--accent-wash);
+      }
+      .job-desc { color: var(--muted); margin: 6px 0 12px; font-size: 15px; }
+      .job ul { margin: 0; padding: 0; list-style: none; }
+      .job li { padding: 5px 0 5px 20px; position: relative; color: var(--ink-soft); font-size: 15.5px; }
+      .job li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 7px; height: 1px; background: var(--muted); }
+      .job li b { color: var(--ink); }
+      .metric { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .job-links {
+        margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px;
+      }
+      .job-links .jl-label {
+        font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted);
+      }
+      .job-links a {
+        font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none;
+        border-bottom: 1px solid var(--accent); padding-bottom: 1px;
+        min-height: 32px; display: inline-flex; align-items: center;
+        transition: color .15s;
+      }
+      .job-links a:hover { color: var(--accent); }
+
+      /* ---------- skills ---------- */
+      .skill-groups { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+      @media (max-width: 760px) { .skill-groups { grid-template-columns: 1fr; } }
+      .skill-group { padding: 22px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; }
+      .skill-group::before {
+        content: attr(data-idx); position: absolute; top: 10px; right: 12px;
+        font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted);
+      }
+      .skill-group h3 { font-size: 16.5px; margin: 0 0 14px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+      .skill-group h3::before { content: ""; width: 8px; height: 8px; background: var(--accent); flex: none; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tag {
+        font-size: 13.5px; color: var(--ink-soft); border: 1px solid var(--line);
+        padding: 6px 12px; background: var(--bg); transition: border-color .15s, color .15s, background .15s;
+      }
+      .tag:hover { border-color: var(--ink); background: var(--panel); }
+
+      /* ---------- education ---------- */
+      .edu {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px;
+        border: 1px solid var(--line-strong); padding: 24px 26px; position: relative;
+      }
+      .edu-school { font-weight: 900; font-size: 22px; }
+      .edu-major { font-weight: 700; }
+      .edu-period {
+        margin-left: auto; color: var(--muted); font-family: var(--mono);
+        font-size: 13px; letter-spacing: .1em; font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 640px) { .edu-period { margin-left: 0; } }
+
+      /* ---------- contact ---------- */
+      .contact-big {
+        font-weight: 900; font-size: clamp(28px, 6vw, 44px); line-height: 1.4; margin: 0 0 14px; letter-spacing: .01em;
+      }
+      .contact-sub { color: var(--muted); margin: 0 0 30px; max-width: 560px; }
+      .contact-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 780px; border: 1px solid var(--line-strong); }
+      @media (max-width: 640px) { .contact-rows { grid-template-columns: 1fr; } }
+      .contact-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+      .contact-card + .contact-card { border-left: 1px solid var(--line); }
+      @media (max-width: 640px) {
+        .contact-card + .contact-card { border-left: none; border-top: 1px solid var(--line); }
+      }
+      .contact-card .cc-body { min-width: 0; flex: 1; }
+      .contact-card .cc-label { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .16em; }
+      .contact-card .cc-value { font-weight: 700; font-size: 16.5px; overflow-wrap: anywhere; }
+      .contact-card .cc-value a { text-decoration: none; }
+      .contact-card .cc-value a:hover { color: var(--accent); }
+      .copy-btn {
+        flex: none; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+        padding: 9px 14px; font-size: 13px; font-weight: 700; min-height: 40px;
+        transition: background .15s, color .15s;
+      }
+      .copy-btn:hover { background: var(--panel); }
+      .copy-btn.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+      footer {
+        margin-top: 60px; border-top: 1px solid var(--line-strong);
+        padding: 22px 0 38px; color: var(--muted);
+        font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em;
+        display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+      }
+      footer .r { color: var(--accent); }
+
+      /* ---------- responsive ---------- */
+      @media (hover: none) {
+        nav.links a:hover { background: transparent; }
+        .btn-solid:hover { background: var(--ink); }
+        .btn-ghost:hover, .tag:hover, .copy-btn:hover { background: var(--bg); }
+        .contact-card .cc-value a:hover { color: inherit; }
+      }
+      @media (max-width: 900px) {
+        section { padding-top: 64px; }
+        .hero { padding-top: 108px; }
+      }
+      @media (max-width: 640px) {
+        main { padding: 0 14px; }
+        .nav-inner { padding: 0 14px; }
+        section { padding-top: 54px; }
+        .hero { padding-top: 92px; background-size: 34px 34px; }
+        .hero-actions { width: 100%; }
+        .hero-actions .btn { flex: 1 1 0; justify-content: center; padding-left: 10px; padding-right: 10px; }
+        .edu { padding: 20px 18px; }
+        footer { flex-direction: column; gap: 4px; }
+      }
+      @media (max-width: 480px) {
+        .nav-inner { padding: 0 10px; gap: 0; min-height: 50px; }
+        .nav-name { font-size: 15px; padding: 8px 2px; }
+        nav.links a { padding: 10px 5px; font-size: 12.5px; }
+        .hero-top span:nth-child(2) { display: none; }
+        .timeline { padding-left: 26px; }
+        .timeline::before, .timeline .fill { left: 4px; }
+        .job::before { left: -27px; width: 9px; height: 9px; }
+        .job { padding-bottom: 38px; }
+        .job li { font-size: 15px; }
+        .stat { padding: 18px 14px 16px; }
+        .contact-card { padding: 16px; }
+      }
+      @media (max-width: 400px) {
+        .hero-actions { flex-direction: column; }
+        .hero-actions .btn { flex: none; width: 100%; }
+        .btn-ghost { border-left: none; border-top: 1px solid var(--line-strong); }
+      }
+      @media (pointer: coarse) {
+        .tag { min-height: 38px; display: inline-flex; align-items: center; }
+        .copy-btn { min-height: 44px; padding-left: 16px; padding-right: 16px; }
+      }
+      @supports (padding: env(safe-area-inset-bottom)) {
+        footer { padding-bottom: calc(38px + env(safe-area-inset-bottom)); }
+      }
+
+      @media print {
+        header.nav, .progress, .hero-actions, .ticker, .copy-btn, .halftone, .cross { display: none !important; }
+        h1.name .ch { opacity: 1 !important; animation: none !important; }
+        body { background: #fff; color: #000; }
+        .hero { background: none; padding-top: 16px; }
+        .hero-frame { border: none; padding: 0; }
+        .stats { margin: 0; }
+        section { padding-top: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-name" href="#top">ZHENG<span class="rd">.</span>ZIWEI</a>
+        <span class="nav-meta">INTERNAL — V1.3 / <span style="color:var(--accent)">●</span> ONLINE</span>
+        <nav class="links" aria-label="页面导航">
+          <a href="#experience" data-nav="experience">经历</a>
+          <a href="#skills" data-nav="skills">能力</a>
+          <a href="#education" data-nav="education">教育</a>
+        </nav>
+        <a class="nav-cta" href="#contact">联系我</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="hero-frame">
+          <span class="cross red" style="top:-8px;left:-8px" aria-hidden="true"></span>
+          <span class="cross" style="top:-8px;right:-8px" aria-hidden="true"></span>
+          <div class="hero-top">
+            <span>PROFILE / 个人简历 — 内部版</span>
+            <span>DOC.NO — ZZ-2026-INT</span>
+            <span>REV. 2026.12 — CN / EN</span>
+          </div>
+
+          <h1 class="name" aria-label="郑子威"><span class="ch">郑</span><span class="ch">子</span><span class="ch">威</span></h1>
+          <p class="hero-en">WINSTON ZHENG<span class="rd">.</span></p>
+          <p class="hero-title">服务运营主管 · 海外数媒营销<br />从 0 到 1 搭建<em>社群服务运营体系</em>。</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#experience">查看工作经历 ↓</a>
+            <a class="btn btn-ghost" href="#contact">联系方式</a>
+          </div>
+
+          <div class="stats rv" role="list" aria-label="关键数据">
+            <div class="stat" role="listitem" data-idx="D—01">
+              <div class="stat-num"><span data-count="1400">1,400</span><span class="unit">+</span></div>
+              <div class="stat-label">累计处理用户问题</div>
+            </div>
+            <div class="stat" role="listitem" data-idx="D—02">
+              <div class="stat-num"><span data-count="97">97</span><span class="unit">%</span></div>
+              <div class="stat-label">Discord 问题解决率（由 65% 提升）</div>
+            </div>
+            <div class="stat" role="listitem" data-idx="D—03">
+              <div class="stat-num"><span data-count="8000">8,000</span><span class="unit">+</span></div>
+              <div class="stat-label">VOC 分析工单数据</div>
+            </div>
+            <div class="stat" role="listitem" data-idx="D—04">
+              <div class="stat-num"><span data-count="6000">6,000</span><span class="unit">+</span></div>
+              <div class="stat-label">设备信息查询工作台累计查询</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker-track" id="tickerTrack">
+            <span>社群服务运营</span><i>+</i><span>VOC 用户声音</span><i>+</i><span>知识库与 SOP</span><i>+</i><span>NPS 提升</span><i>+</i><span>海外社媒营销</span><i>+</i><span>GTM 上市传播</span><i>+</i><span>KOL 内容合作</span><i>+</i><span>AI 工具开发</span><i>+</i>
+          </div>
+        </div>
+        <div class="halftone" aria-hidden="true"></div>
+      </div>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience">
+        <div class="sec-head rv">
+          <div class="sec-meta"><span>SEC.01 — WORK HISTORY</span><span>SCALE <span class="r">1:1</span></span></div>
+          <div class="sec-title-row">
+            <span class="sec-no">01</span>
+            <h2 class="sec-title">工作经历</h2>
+            <span class="sec-en">EXPERIENCE</span>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="fill" id="timelineFill" aria-hidden="true"></div>
+
+          <article class="job rv">
+            <div class="job-period">2025.09 — PRESENT</div>
+            <div class="job-head">
+              <span class="job-company">安克创新股份有限公司</span>
+              <span class="job-role">服务运营主管</span>
+            </div>
+            <p class="job-desc">从 0 到 1 搭建 eufyMake 社群服务运营体系，提升服务 NPS 评分至 4.3 分。</p>
+            <ul>
+              <li>独立以 <b>Vibe Coding</b> 方式开发<b>设备信息查询工作台</b>，将分散的设备信息整合为统一查询入口，目前已在<b>客服、BM、PM 等岗位</b>投入日常使用，累计查询 <span class="metric">6000+</span> 次，预计累计节省时间 <span class="metric">300+</span> 小时（按每次查询平均节省约 3 分钟估算）</li>
+              <li>作为部门首个社群服务运营岗位，从 0 到 1 搭建 <b>Discord + Meta 双平台服务体系</b>，累计处理用户问题 <span class="metric">1400+</span>，Discord 问题解决率从 65% 提升至 <span class="metric">97%</span>，工单闭环率从 73% 提升至 <span class="metric">87%</span></li>
+              <li>建立 <b>VOC（用户声音）驱动机制</b>，通过三级标签体系 + AI 辅助分析 <span class="metric">8000+</span> 工单数据，精准定位墨水异常消耗等核心问题，推动固件版本修复，用户投诉率下降 <span class="metric">15%</span></li>
+              <li>搭建<b>知识库及 Top 100 高频问题处理 SOP</b>，降低重复咨询率；参与 NPS 提升项目，主导提升服务 NPS 分数，NPS 问卷评分达 <span class="metric">4.3 分</span></li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="job-period">2023.08 — 2025.09</div>
+            <div class="job-head">
+              <span class="job-company">传音控股股份有限公司</span>
+              <span class="job-role">数媒主管</span>
+            </div>
+            <p class="job-desc">海外社媒团队管理，手机 / 平板产品线上传播营销。</p>
+            <ul>
+              <li>负责手机、平板等产品 <b>GTM 项目的线上传播营销</b>，包括社媒矩阵传播策略、UGC 活动、KOL 内容合作、官网内容更新的全链路策划推进与执行</li>
+              <li>负责 <b>itel A80</b> 手机的线上营销策划与执行，在非洲与东南亚数十个重点国家上市，独立策划线上素材、直播活动、KOL 策略等，线上曝光超 <span class="metric">5 亿</span>，KOL 内容 <span class="metric">3000+</span></li>
+              <li>独立负责 <b>Syinix Swallow Maker</b> 产品圣诞 / 黑五重点营销节点在尼日利亚、加纳的线上渠道传播，负责社媒渠道、移动端广告投放等，项目总曝光 <span class="metric">2 亿+</span>，产出 <span class="metric">5000+</span> UGC 内容，成为同时期本地热搜事件</li>
+              <li>带领非洲社媒团队运营十余个国家社媒账号矩阵，负责本地团队管理、线上内容策划、直播搭建等工作，社媒月度触达超 <span class="metric">700 万+</span>，粉丝总数超 <span class="metric">230 万+</span></li>
+              <li>负责东非本地直播体系搭建，从 0 到 1 协助本地团队进行 TikTok 直播搭建，从形式到内容完成本地化直播培训，已在 <span class="metric">10+</span> 国家完成直播体系搭建</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="job-period">2022.05 — 2023.02</div>
+            <div class="job-head">
+              <span class="job-company">深圳零点一科技娱乐有限公司</span>
+              <span class="job-role">海外内容运营</span>
+            </div>
+            <p class="job-desc">元宇宙社交游戏 BUD 海外社媒运营。</p>
+            <ul>
+              <li>负责 <b>BUD 官方 YouTube 账号运营</b>，策划及制定账号的内容方向和内容选题，通过社媒渠道触达更多玩家群体，从而提升游戏日活数据</li>
+              <li>根据游戏版本更新进度，策划并制作 PV 视频及版本更新介绍视频，优化展示版本地图及道具更新信息，确保更新信息精准传达给玩家群体</li>
+              <li>任职期间策划并制作多条爆款视频，总播放量 <span class="metric">100 万+</span>，单条视频最高播放量 <span class="metric">12.3 万</span>，频道涨粉 <span class="metric">1 万+</span></li>
+              <li>完成从策划、拍摄到剪辑的视频制作全流程；优化 SOP，提升视频组内容产出质量及效率，确保高频游戏更新下的社媒内容产出</li>
+            </ul>
+          </article>
+
+          <article class="job rv">
+            <div class="job-period">2017.08 — 2022.05</div>
+            <div class="job-head">
+              <span class="job-company">比亚迪汽车股份有限公司</span>
+              <span class="job-role">网络营销专员</span>
+            </div>
+            <p class="job-desc">比亚迪汽车官方短视频账号运营、供应商管理、KOL 合作对接以及部分视频制作。</p>
+            <ul>
+              <li>运营比亚迪汽车官方抖音、快手、B 站账号，对运营情况进行数据分析和梳理，提炼运营方法，不断优化内容产出以达到更好的传播效果，期间共产出视频 <span class="metric">200+</span>，平均每条视频播放量 <span class="metric">30 万+</span>，粉丝数达到 <span class="metric">110 万</span>，提升 <span class="metric">57 万+</span>；与团队协作拍摄产品相关视频，策划脚本及拍摄剪辑，负责策划拍摄抖音账号的直播内容</li>
+              <li>负责管理对接供应商团队，协同策划短视频内容，对账号所发布的短视频内容质量及传播效果负责，全年共发布视频 <span class="metric">80+</span>，总计播放量 <span class="metric">1000 万+</span></li>
+              <li>筛选抖音平台优质 KOL 合作短视频内容，把控传播调性，对传播效果负责，共产出视频 <span class="metric">20+</span>，最高播放量 <span class="metric">1000 万+</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills">
+        <div class="sec-head rv">
+          <div class="sec-meta"><span>SEC.02 — CAPABILITY MATRIX</span><span>FIG. <span class="r">02</span></span></div>
+          <div class="sec-title-row">
+            <span class="sec-no">02</span>
+            <h2 class="sec-title">核心能力</h2>
+            <span class="sec-en">SKILLS</span>
+          </div>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-group rv" data-idx="M—01">
+            <h3>服务运营</h3>
+            <div class="tags">
+              <span class="tag">社群服务运营体系搭建</span><span class="tag">Discord / Meta 双平台运营</span>
+              <span class="tag">工单闭环管理</span><span class="tag">知识库与 FAQ SOP</span><span class="tag">NPS 提升项目</span>
+            </div>
+          </div>
+          <div class="skill-group rv" data-idx="M—02">
+            <h3>VOC 与数据分析</h3>
+            <div class="tags">
+              <span class="tag">VOC 驱动机制</span><span class="tag">三级标签体系</span>
+              <span class="tag">AI 辅助工单分析</span><span class="tag">问题定位与推动修复</span>
+            </div>
+          </div>
+          <div class="skill-group rv" data-idx="M—03">
+            <h3>海外社媒营销</h3>
+            <div class="tags">
+              <span class="tag">GTM 线上传播营销</span><span class="tag">社媒账号矩阵运营</span>
+              <span class="tag">UGC 活动策划</span><span class="tag">KOL 内容合作</span><span class="tag">直播体系搭建</span>
+            </div>
+          </div>
+          <div class="skill-group rv" data-idx="M—04">
+            <h3>工具开发与团队管理</h3>
+            <div class="tags">
+              <span class="tag">Vibe Coding 工具开发</span><span class="tag">短视频策划拍摄剪辑</span>
+              <span class="tag">海外本地团队管理</span><span class="tag">供应商管理</span><span class="tag">项目管理与资源协调</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION ================= -->
+      <section id="education">
+        <div class="sec-head rv">
+          <div class="sec-meta"><span>SEC.03 — EDUCATION</span><span>FIG. <span class="r">03</span></span></div>
+          <div class="sec-title-row">
+            <span class="sec-no">03</span>
+            <h2 class="sec-title">教育背景</h2>
+            <span class="sec-en">EDUCATION</span>
+          </div>
+        </div>
+        <div class="edu rv">
+          <span class="cross red" style="top:-8px;left:-8px" aria-hidden="true"></span>
+          <span class="edu-school">天津工业大学</span>
+          <span class="edu-major">计算机科学与技术 · 本科</span>
+          <span class="edu-period">2012.09 — 2016.06</span>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact">
+        <div class="sec-head rv">
+          <div class="sec-meta"><span>SEC.04 — CONTACT</span><span>CH. <span class="r">02</span></span></div>
+          <div class="sec-title-row">
+            <span class="sec-no">04</span>
+            <h2 class="sec-title">联系方式</h2>
+            <span class="sec-en">CONTACT</span>
+          </div>
+        </div>
+        <p class="contact-big rv">如有合适的内部岗位机会，<br />欢迎进一步沟通。</p>
+        <p class="contact-sub rv">可通过以下邮箱或电话联系，我会在一个工作日内回复。</p>
+        <div class="contact-rows rv">
+          <div class="contact-card">
+            <div class="cc-body">
+              <div class="cc-label">EMAIL / 邮箱</div>
+              <div class="cc-value"><a href="mailto:17601067919@163.com">17601067919@163.com</a></div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="17601067919@163.com">复制</button>
+          </div>
+          <div class="contact-card">
+            <div class="cc-body">
+              <div class="cc-label">PHONE / 电话</div>
+              <div class="cc-value"><a href="tel:+8617601067919">176 0106 7919</a></div>
+            </div>
+            <button class="copy-btn" type="button" data-copy="17601067919">复制</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 ZHENG ZIWEI — ALL RIGHTS RESERVED</span>
+        <span>INTERNAL USE<span class="r">.</span></span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ticker: duplicate content for a seamless loop */
+        var track = document.getElementById("tickerTrack");
+        if (track) track.innerHTML += track.innerHTML;
+
+        /* scroll progress + timeline growth */
+        var progress = document.getElementById("progress");
+        var timeline = document.getElementById("timeline");
+        var fill = document.getElementById("timelineFill");
+        var ticking = false;
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            ticking = false;
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            progress.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+            if (timeline && fill) {
+              var r = timeline.getBoundingClientRect();
+              var anchor = window.innerHeight * 0.72;
+              var done = Math.min(Math.max(anchor - r.top, 0), r.height);
+              fill.style.height = done + "px";
+            }
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        onScroll();
+
+        /* number counters */
+        function countUp(el) {
+          var target = parseInt(el.getAttribute("data-count"), 10);
+          if (isNaN(target)) return;
+          if (reduceMotion) { el.textContent = target.toLocaleString("en-US"); return; }
+          var start = null, dur = 1300;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased).toLocaleString("en-US");
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        /* reveal on scroll + trigger counters. The entrance is a one-shot
+           WAAPI animation: elements are never left in a hidden state, so
+           full-page renders, print, and no-JS all show the full content. */
+        var counted = new WeakSet();
+        if ("IntersectionObserver" in window && !reduceMotion && document.body.animate) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              e.target.animate(
+                [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }],
+                { duration: 600, easing: "ease-out" }
+              );
+              e.target.querySelectorAll("[data-count]").forEach(function (n) {
+                if (!counted.has(n)) { counted.add(n); countUp(n); }
+              });
+              io.unobserve(e.target);
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+        }
+
+        /* nav active state */
+        var navLinks = {};
+        document.querySelectorAll("[data-nav]").forEach(function (a) {
+          navLinks[a.getAttribute("data-nav")] = a;
+        });
+        if ("IntersectionObserver" in window) {
+          var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              Object.keys(navLinks).forEach(function (k) { navLinks[k].classList.remove("active"); });
+              var link = navLinks[e.target.id];
+              if (link) link.classList.add("active");
+            });
+          }, { rootMargin: "-30% 0px -60% 0px" });
+          ["experience", "skills", "education"].forEach(function (id) {
+            var s = document.getElementById(id);
+            if (s) spy.observe(s);
+          });
+        }
+
+        /* copy buttons */
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy");
+            function done() {
+              var old = btn.textContent;
+              btn.textContent = "已复制";
+              btn.classList.add("done");
+              setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+            } else { fallback(); }
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (err) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
